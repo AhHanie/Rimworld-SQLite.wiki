@@ -1,6 +1,6 @@
 # SQLite Mod Wiki
 
-**What This Mod Does**
+## Overview
 
 SQLite is a cross-platform SQLite runtime and API for RimWorld mods. It ships managed and native SQLite binaries and exposes a clean wrapper API so your mod does not need to reference `System.Data.SQLite` directly.
 
@@ -10,10 +10,15 @@ Key uses:
 2. Run queries without blocking the main thread.
 3. Use the built-in ORM for simple models and joins.
 
-**Install And Reference**
+## Installation
 
-1. Add the SQLite mod to your RimWorld mod list and load it before your mod.
-2. Add a dependency to your mod’s `About/About.xml`.
+### 1. Load Order
+
+Add the SQLite mod to your RimWorld mod list and load it before your mod.
+
+### 2. Mod Dependency
+
+Add a dependency to your mod's `About/About.xml`.
 
 ```xml
 <modDependencies>
@@ -24,7 +29,9 @@ Key uses:
 </modDependencies>
 ```
 
-3. Reference `SQLiteMod.dll` from your mod project.
+### 3. Assembly Reference
+
+Reference `SQLiteMod.dll` from your mod project.
 
 ```xml
 <Reference Include="SQLiteMod">
@@ -33,16 +40,18 @@ Key uses:
 </Reference>
 ```
 
-4. Add `using SQLiteMod;` in your code.
+### 4. Using Directive
 
-**Important Notes**
+Add `using SQLiteMod;` in your code.
+
+## Important Notes
 
 1. Public APIs do not expose `System.Data.SQLite` types. This mod is a wrapper over SQLite internals.
 2. Global database files live under `Config/SQLite/`.
 3. Per-save database files live under `Config/SQLite/saves/`.
 4. Per-save databases use a temp DB while the game is running and copy to the save DB on save/autosave.
 
-**Quick Start**
+## Quick Start
 
 ```csharp
 using SQLiteMod;
